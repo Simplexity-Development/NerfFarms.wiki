@@ -19,3 +19,5 @@ Consider some farms overpowered? Here are some of the things we look out for:
 > This plugin is only compatible with PaperMC or it's forks (ie: PurpurMC).
 > 
 > This plugin will not function and is not built off of SpigotMC.
+
+Support will not be provided for servers that do not run off of PaperMC or it's forks.
