@@ -38,7 +38,7 @@ For the most part, the configuration file has a summary of each of the options a
 > 
 > Defaults to EXP only. Valid options are `"EXP"` `"DROPS"` and `"BOTH"`. `"NEITHER"` effectively disables this plugin.
 
-`spawn-types`
+`spawn-types:`
 > Type: List
 > 
 > *What spawning conditions should these nerf checks apply to?*
