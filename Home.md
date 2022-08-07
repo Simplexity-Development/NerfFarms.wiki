@@ -1,4 +1,4 @@
-# NerfFarms
+## NerfFarms
 
 NerfFarms is a custom designed plugin targeted to reduce the overpowered nature of mob farms.
 
