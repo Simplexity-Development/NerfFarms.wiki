@@ -1,5 +1,5 @@
 ## Defaults
-|Toggle|Default|
+|Option|Default|
 |---|---|
 |debug|false|
 |only-nerf-hostiles|true|
