@@ -1,91 +1,96 @@
-## Overview
+## Defaults
+|Toggle|Default|
+|---|---|
+|debug|false|
+|only-nerf-hostiles|true|
+|require-path|false|
+|require-line-of-sight|false|
+|allow=projectile-damage|true|
+|skeletons-can-damage-creepers|true|
+|withers-can-damage-entities|true|
+|modification-type|EXP|
+|max-distance|15|
+|max-disallowed-damage-percent|75|
+```
+bypass:
+- SILVERFISH
+```
+```
+disallowed-damage-types:
+- FALL
+- FALLING_BLOCK
+- LAVA
+- DROWNING
+```
+```
+blacklisted-below:
+- MAGMA_BLOCK
+- HONEY_BLOCK
+- LAVA
+```
+```
+blacklisted-in:
+- LAVA
+- BUBBLE_COLUMN
+- HONEY_BLOCK
+```
 
-For the most part, the configuration file has a summary of each of the options and offers links for things such as Block Types and Damage Causes.
 
-## General Settings
+## `debug`
 
-`debug: false`
+It is reccomended to keep this off unless you are asked to turn it on for, well, debugging. It will majorly flood your console.
 
-> Type: Boolean
-> 
-> Controls the debug logging of the plugin. Useful for us, might not be as useful for you.
-> 
-> Not necessary to be enabled unless you know what you are looking for.
+## `only-nerf-hostiles`
+This option controls whether you want the rules for damage to apply universally, or only to hostile mobs.
 
-`only-nerf-hostiles: true`
+## `bypass`
 
-> Type: Boolean
-> 
-> *Should hostile mobs be the only ones nerfed?*
-> 
-> Defaults to true, this means passives like Cows will not be nerfed.
-> 
-> The only mobs that can be nerfed will be documented [here](https://jd.papermc.io/paper/1.19/org/bukkit/entity/Monster.html).
+Here, you can put any mobs you would like to whitelist to bypass these rules. If you want endermen to still drop everything while all other hostile mobs are nerfed, this is the spot to list them. Use entities from [This list](https://jd.papermc.io/paper/1.19/org/bukkit/entity/package-summary.html)
 
-`bypass:`
-> Type: List
-> 
-> *What mobs should bypass nerf checks?*
-> 
-> Defaults to SILVERFISH only. These checks only work on Mobs.
-> 
-> You can see the valid list of mobs [here](https://jd.papermc.io/paper/1.19/org/bukkit/entity/package-summary.html).
+## `modification-type`
 
-`modification-type: "EXP"`
-> Type: String
-> 
-> *How should the mobs be nerfed?*
-> 
-> Defaults to EXP only. Valid options are `"EXP"` `"DROPS"` and `"BOTH"`. `"NEITHER"` effectively disables this plugin.
+Here, choose what type of modification to mob drops you would like. If you want to only cut out drops, but keep EXP, do `DROPS`, if you only want to cut out EXP, do `EXP`, and so on
 
-`spawn-types:`
-> Type: List
-> 
-> *What spawning conditions should these nerf checks apply to?*
-> 
-> Defaults to `SPAWNER`, `SPAWNER_EGG`, `NATURAL`, and `DEFAULT`. You can see the list of valid spawn types [here](https://jd.papermc.io/paper/1.19/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html).
+## `require-path`
 
-## Player Targeting Settings
+This option controls whether a mob must have a valid way to get to a player or not. This prevents mobs in a 1x1 space from being counted as valid damage
 
-`require-targetting: false`
-> Type: Boolean
-> 
-> *Should the mob be nerfed for not targeting a player?*
-> 
-> Not Yet Implemented.
+## `require-line-of-sight`
 
-`max-mob-distance: 15`
-> Type: Integer
-> 
-> *How far should be targeting mob be from the player?*
-> 
-> Not Yet Implemented
+This requires a mob to be able to see a player in order to be counted as valid damage
 
-## Environmental Damage Settings
+## `allow-projectile-damage`
 
-`percent-from-environment: 75`
-> Type: Integer
-> 
-> *What percent damage is allowed before the mob is nerfed?*
-> 
-> If the total damage caused by environmental sources exceeds this percentage of the mob's max health, it will be nerfed.
+This can be set to false to disable players from being able to use a bow as valid damage
 
-`environmental-damage-types:`
-> Type: List
-> 
-> *What is considered "environmental damage"?*
-> 
-> Defaults to `FALL`, `FALLING_BLOCK`, `LAVA`, and `DROWNING`. Additional valid options can be found [here](https://jd.papermc.io/paper/1.19/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html).
+## `skeletons-can-damage-creepers`
 
-## Death Nerfing
+This is an option to allow skeleton damage to creepers specifically, as this is required for discs in vanilla
 
-`whitelisted-damage-types:`
-> Type: List
-> 
-> *What types of damage are allowed on death?*
-> 
-> A list of valid options can be found [here](https://jd.papermc.io/paper/1.19/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html).
+## `withers-can-damage-entities`
 
-`blacklisted-below:`
+This is an option to allow withers to damage other mobs, as this is required for wither roses in vanilla
 
-`blacklisted-in:`
+## `max-distance`
+
+This is the max distance allowed between the player and mob for damage to be counted as valid, only really applies when a bow is used
+
+## `max-disallowed-damage-percent`
+
+Threashold of disallowed damage that can be done to a mob before it's marked to be nerfed
+
+## `disallowed-damage-types`
+
+Specific, non-player caused, damage types that should be disallowed. Useful for preventing getting mobs to a super low level before fighting them. Damage causes can be found [Here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)
+
+## `blacklisted-spawn-types`
+
+Spawn reasons that should not be nerfed- useful if you have an arena-type plugin that you don't want this plugin to interfere with. Spawn reason types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
+
+## `blacklisted-below`
+
+Blocks that a mob should not be allowed to be standing on, while taking damage. Use material types from [here](https://jd.papermc.io/paper/1.19/org/bukkit/Material.html)
+
+## `blacklisted-in`
+
+Blocks a mob should not be allowed to be inside of while taking damage. Use material types from [here](https://jd.papermc.io/paper/1.19/org/bukkit/Material.html)
