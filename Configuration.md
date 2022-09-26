@@ -16,6 +16,10 @@ bypass:
 - SILVERFISH
 ```
 ```
+whitelisted-spawn-types:
+- CUSTOM
+```
+```
 disallowed-damage-types:
 - FALL
 - FALLING_BLOCK
