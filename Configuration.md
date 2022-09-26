@@ -83,7 +83,7 @@ Threashold of disallowed damage that can be done to a mob before it's marked to 
 
 Specific, non-player caused, damage types that should be disallowed. Useful for preventing getting mobs to a super low level before fighting them. Damage causes can be found [Here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)
 
-## `blacklisted-spawn-types`
+## `whitelisted-spawn-types`
 
 Spawn reasons that should not be nerfed- useful if you have an arena-type plugin that you don't want this plugin to interfere with. Spawn reason types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
 
