@@ -1,4 +1,3 @@
-# Default config:
 If you need a reference for the exact default config for some reason, here it is, updated v0.2.0
 
 ```yaml
