@@ -1,30 +1,50 @@
 ## Defaults
 |Option|Default|
 |---|---|
-|debug|false|
-|only-nerf-hostiles|true|
-|require-path|false|
-|require-line-of-sight|false|
-|allow=projectile-damage|true|
-|skeletons-can-damage-creepers|true|
-|withers-can-damage-entities|true|
-|modification-type|EXP|
-|max-distance|15|
-|max-disallowed-damage-percent|75|
+|debug| 0|
+|require-path| true|
+|require-line-of-sight| true|
+|only-nerf-hostiles| true|
+|allow-projectile-damage| true|
+|skeletons-can-damage-creepers| true|
+|withers-can-damage-entities| true|
+|modification-type| "BOTH"|
+|max-distance| 15|
+|max-blacklisted-damage-percent| 75|
 ```
-bypass:
-- SILVERFISH
+whitelisted-mobs:
+#- SILVERFISH
 ```
 ```
-whitelisted-spawn-types:
+blacklisted-mobs:
+#- ZOMBIE
+```
+```
+blacklisted-damage-types:
+- BLOCK_EXPLOSION
+- CONTACT
+- CRAMMING
+- DRAGON_BREATH
+- DROWNING
+- DRYOUT
+- FALL
+- FALLING_BLOCK
+- FIRE
+- FIRE_TICK
+- FREEZE
+- HOT_FLOOR
+- LAVA
+- LIGHTNING
+- SUFFOCATION
+- SUICIDE
+```
+```
+whitelisted-spawn-reasons:
 - CUSTOM
 ```
 ```
-disallowed-damage-types:
-- FALL
-- FALLING_BLOCK
-- LAVA
-- DROWNING
+blacklisted-spawn-reasons:
+#- SPAWNER
 ```
 ```
 blacklisted-below:
@@ -42,14 +62,10 @@ blacklisted-in:
 
 ## `debug`
 
-It is reccomended to keep this off unless you are asked to turn it on for, well, debugging. It will majorly flood your console.
+integer, 0-4. It is reccomended to keep this set to 0 unless you are asked to turn it on for, well, debugging. It will majorly flood your console.
 
 ## `only-nerf-hostiles`
 This option controls whether you want the rules for damage to apply universally, or only to hostile mobs.
-
-## `bypass`
-
-Here, you can put any mobs you would like to whitelist to bypass these rules. If you want endermen to still drop everything while all other hostile mobs are nerfed, this is the spot to list them. Use entities from [This list](https://jd.papermc.io/paper/1.19/org/bukkit/entity/package-summary.html)
 
 ## `modification-type`
 
@@ -79,17 +95,29 @@ This is an option to allow withers to damage other mobs, as this is required for
 
 This is the max distance allowed between the player and mob for damage to be counted as valid, only really applies when a bow is used
 
-## `max-disallowed-damage-percent`
+## `max-blacklisted-damage-percent`
 
-Threashold of disallowed damage that can be done to a mob before it's marked to be nerfed
+Threshold of disallowed damage that can be done to a mob before it's marked to be nerfed
 
-## `disallowed-damage-types`
+## `whitelisted-mobs`
 
-Specific, non-player caused, damage types that should be disallowed. Useful for preventing getting mobs to a super low level before fighting them. Damage causes can be found [Here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)
+Here, you can put any mobs you would like to whitelist to bypass these rules. If you want endermen to still drop everything while all other hostile mobs are nerfed, this is the spot to list them. Use entities from [This list](https://jd.papermc.io/paper/1.19/org/bukkit/entity/package-summary.html)
 
-## `whitelisted-spawn-types`
+## `blacklisted-mobs`
+
+Here, you can put any mobs you would like to blacklist, so that they are always nerfed. If you want endermen to never drop anything, ever, list them here. Use entities from [This list](https://jd.papermc.io/paper/1.19/org/bukkit/entity/package-summary.html)
+
+## `blacklisted-damage-types`
+
+Specific damage types that should be blacklisted. Useful for preventing getting mobs to a super low level before fighting them. Damage causes can be found [Here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)
+
+## `whitelisted-spawn-reasons`
 
 Spawn reasons that should not be nerfed- useful if you have an arena-type plugin that you don't want this plugin to interfere with. Spawn reason types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
+
+## `blacklisted-spawn-reasons`
+
+Spawn reasons that should always be nerfed- useful if you want all mobs spawned from spawners or spawn eggs to never drop anything. Spawn reason types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
 
 ## `blacklisted-below`
 
