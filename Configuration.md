@@ -1,4 +1,4 @@
-## Defaults
+# Defaults
 |Option|Default|
 |---|---|
 |debug| 0|
@@ -59,6 +59,7 @@ blacklisted-in:
 - HONEY_BLOCK
 ```
 
+# Explanations
 
 ## `debug`
 
